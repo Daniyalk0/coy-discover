@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #ffffff;
+  --accent: #ff2d8d;
+  --charcoal: #29252d;
+  --input-surface: #f1eef5;
+  --focus: #000000;
+
+  --font-family-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-family-mono: var(--font-geist-mono), monospace;
+
+  --space-unit: 0.25rem;
+  --border-width: 2px;
+  --radius-small: 0.375rem;
+  --radius-medium: 0.75rem;
+  --radius-large: 1rem;
+  --shadow-offset-charcoal: 4px 4px 0 var(--charcoal);
+  --shadow-offset-accent: 4px 4px 0 var(--accent);
+
+  --background: var(--canvas);
+  --foreground: var(--charcoal);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-accent: var(--accent);
+  --color-charcoal: var(--charcoal);
+  --color-input-surface: var(--input-surface);
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+  --spacing: var(--space-unit);
+  --radius-sm: var(--radius-small);
+  --radius-md: var(--radius-medium);
+  --radius-lg: var(--radius-large);
+  --shadow-hard: var(--shadow-offset-charcoal);
+  --shadow-hard-accent: var(--shadow-offset-accent);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family-sans);
+}
+
+.hard-shadow-control {
+  border-radius: 9999px;
+  box-shadow: 4px 4px 0 var(--charcoal);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.hard-shadow-control:hover {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--charcoal);
+}
+
+.hard-shadow-control:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--charcoal);
+}
+
+.hard-shadow-control:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+@media (hover: none) {
+  .hard-shadow-control:hover {
+    transform: none;
+    box-shadow: 4px 4px 0 var(--charcoal);
+  }
+
+  .hard-shadow-control:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--charcoal);
+  }
 }

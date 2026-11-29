@@ -1,0 +1,39 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SwipeAction {
+  LIKE
+  PASS
+}
+
+model Profile {
+  id                String   @id @default(cuid())
+  name              String
+  age               Int
+  photo             String
+  bio               String
+  city              String
+  interests         String[]
+  likedCurrentUser  Boolean  @default(false)
+
+  swipes            Swipe[]
+
+  createdAt         DateTime @default(now())
+}
+
+model Swipe {
+  id        String      @id @default(cuid())
+  profileId String      @unique
+  action    SwipeAction
+  createdAt DateTime    @default(now())
+
+  profile   Profile     @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}
